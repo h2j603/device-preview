@@ -164,6 +164,7 @@
     <div id="tgrid"></div>
     <div class="trow">
       <button id="copycss">CSS 복사</button>
+      <button id="sendcss" title="텔레그램 공유로 열기 — 봇 채팅에 보내면 소스에 반영">텔레그램 →</button>
       <button id="resetone">초기화</button>
       <button id="resetall">전체 초기화</button>
       <span id="typoinfo"></span>
@@ -653,6 +654,15 @@
     } else {
       window.prompt('복사:', css);
     }
+  });
+
+  // 조정 결과를 텔레그램 공유 시트로 — 봇 채팅에 보내면 에이전트가 소스 CSS에 반영
+  document.getElementById('sendcss').addEventListener('click', function () {
+    var css = buildCSS(false);
+    if (!css) { typoInfo.textContent = '보낼 변경값 없음'; return; }
+    var text = '타이포 조정 적용 요청:\n\n' + css;
+    window.open('https://t.me/share/url?url=' + encodeURIComponent(location.href)
+      + '&text=' + encodeURIComponent(text));
   });
 
   document.getElementById('resetone').addEventListener('click', function () {
